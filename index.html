@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dhaka Traffic Watch — a visual news-style project exploring congestion in Dhaka and how it affects everyday working life." />
+  <title>Dhaka Traffic Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --ink:#101010;
+  --muted:#68635d;
+  --paper:#f5f1e8;
+  --paper-2:#ece5d7;
+  --line:#d8d0c0;
+  --red:#a52d24;
+  --red-dark:#741c17;
+  --white:#fbfaf6;
+  --shadow:0 20px 55px rgba(16,16,16,.11);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
+a{color:inherit}
+.topline{height:5px;background:var(--ink)}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1220px;margin:auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:42px;height:42px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;letter-spacing:-.05em}
+.brand strong{display:block;font-size:14px;letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-size:11px}
+.nav{display:flex;gap:24px;font-size:13px;font-weight:700}
+.nav a{text-decoration:none;position:relative}
+.nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;background:var(--red);transition:.25s}
+.nav a:hover:after{right:0}
+main{max-width:1220px;margin:auto;padding:0 28px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:660px;align-items:center;border-bottom:1px solid var(--line);gap:52px;padding:56px 0}
+.hero-copy{padding-right:20px}
+.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--red);margin:0 0 14px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.04;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(48px,6.2vw,82px);max-width:780px}
+h1 em{color:var(--red);font-style:normal}
+.hero-deck{font-size:18px;max-width:620px;color:#45413c;margin:22px 0 28px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--ink);padding-top:18px}
+.hero-stats div{display:flex;flex-direction:column;gap:5px}
+.hero-stats b{font-family:"Playfair Display",Georgia,serif;font-size:23px}
+.hero-stats span{font-size:11px;line-height:1.4;color:var(--muted)}
+.hero-image-wrap{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.hero-image{width:100%;height:500px;object-fit:cover;display:block;filter:saturate(.9)}
+.image-note{font-size:10px;color:var(--muted);padding-top:8px}
+.section{padding:88px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:34px}
+.section-heading h2{font-size:48px}
+.section-intro{max-width:470px;color:var(--muted);font-size:14px;margin:0}
+.lead-grid{display:grid;grid-template-columns:1.32fr .84fr .84fr;gap:22px}
+.story-card{background:var(--white);border:1px solid var(--line);cursor:pointer;box-shadow:0 7px 0 rgba(16,16,16,.04);transition:transform .25s,box-shadow .25s}
+.story-card:hover,.story-card:focus{transform:translateY(-5px);box-shadow:var(--shadow);outline:none}
+.story-image{height:240px;position:relative;overflow:hidden;background:#ddd}
+.lead-card .story-image{height:340px}
+.story-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.story-card:hover img{transform:scale(1.03)}
+.badge{position:absolute;left:14px;top:14px;background:var(--paper);padding:6px 8px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.badge.danger{background:var(--red);color:#fff}
+.story-content{padding:21px 22px 24px}
+.story-meta{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--red);margin:0 0 10px}
+.story-content h3{font-size:28px;margin-bottom:10px}
+.story-content p{margin:0 0 17px;color:#55514c;font-size:14px}
+.read-more{font-size:12px;font-weight:800;color:var(--ink)}
+.wide-story{margin-top:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:23px 0;display:grid;grid-template-columns:190px 1fr;gap:30px;align-items:center;cursor:pointer}
+.wide-art{height:155px;position:relative;overflow:hidden;border:1px solid var(--line);background:#161616}
+.grid-lines{position:absolute;inset:-40%;background:linear-gradient(90deg,transparent 49%,rgba(255,255,255,.1) 50%,transparent 51%),linear-gradient(0deg,transparent 49%,rgba(255,255,255,.1) 50%,transparent 51%);background-size:30px 30px;transform:rotate(-11deg);opacity:.9}
+.number{position:absolute;right:15px;bottom:3px;color:#fff;font-family:"Playfair Display";font-size:82px;line-height:1;opacity:.85}
+.wide-story h3{font-size:34px;margin:0 0 8px}
+.wide-story p{max-width:800px;color:#55514c;margin:0 0 10px}
+.split-section{display:grid;grid-template-columns:1.1fr .9fr;margin:30px 0 92px}
+.panel{min-height:420px;padding:50px}
+.dark-panel{background:#131313;color:#f7f3ea}
+.dark-panel .eyebrow{color:#f08b80}
+.dark-panel p{color:#cfc8bc;max-width:650px}
+.dark-panel h2{font-size:48px;max-width:640px;margin-bottom:18px}
+.quote-block{border-left:2px solid var(--red);padding-left:18px;margin:32px 0;font-family:"Playfair Display",Georgia,serif;font-size:22px}
+.quote-block span{font-size:46px;line-height:.4;color:var(--red)}
+.quote-block p{color:#f7f3ea}
+.paper-panel{background:var(--paper-2);display:flex;flex-direction:column;justify-content:space-between}
+.mini-stat{padding:15px 0;border-bottom:1px solid #c8beae;display:flex;justify-content:space-between;gap:30px}
+.mini-stat strong{font-family:"Playfair Display";font-size:28px;min-width:150px}
+.mini-stat span{color:#5f5a53;font-size:12px;max-width:330px}
+.outline-btn,.solid-btn{border:1px solid currentColor;background:transparent;color:inherit;padding:12px 16px;font:700 12px "DM Sans";cursor:pointer}
+.outline-btn:hover{background:#f7f3ea;color:#131313}
+.emergency-callout{margin:0 0 90px;background:var(--red-dark);color:#fff;padding:42px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.emergency-callout .eyebrow{color:#f6b8b0}
+.emergency-callout h2{font-size:40px;max-width:760px}
+.emergency-callout p{max-width:820px;color:#efdbd8;margin-bottom:0}
+.solid-btn{background:#fff;color:var(--red-dark);border-color:#fff;white-space:nowrap}
+.about-section{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:0 0 100px}
+.about-section h2{font-size:48px;margin-bottom:14px}
+.about-section p{color:#5a554f;max-width:560px}
+.sources{border-top:1px solid var(--ink);padding-top:16px}
+.sources h3{font-size:24px;margin-bottom:16px}
+.sources a{display:block;font-size:12px;color:#3d3935;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.sources a:hover{color:var(--red)}
+footer{border-top:1px solid var(--line);max-width:1220px;margin:auto;padding:18px 28px 28px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;z-index:50;display:none}
+.modal.open{display:block}
+.modal-backdrop{position:absolute;inset:0;background:rgba(9,9,9,.72);backdrop-filter:blur(4px)}
+.modal-card{position:relative;z-index:2;width:min(930px,calc(100% - 28px));max-height:92vh;overflow:auto;background:var(--paper);margin:4vh auto 0;box-shadow:0 30px 100px rgba(0,0,0,.3)}
+.close-btn{position:absolute;top:12px;right:13px;width:40px;height:40px;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:29px;line-height:1;cursor:pointer;z-index:4}
+.modal-hero{height:280px;background-size:cover;background-position:center}
+.modal-body{padding:40px 48px 50px}
+.modal-body h2{font-size:54px;max-width:780px}
+.modal-deck{font-size:19px;color:#4d4943;max-width:760px}
+.modal-body .article-copy{max-width:760px;font-size:15px;color:#403c37}
+.article-copy h3{font-size:27px;margin:28px 0 9px}
+.article-copy p{margin:0 0 15px}
+.article-copy .fact-box{margin:26px 0;padding:18px;background:var(--paper-2);border-left:3px solid var(--red);font-size:14px}
+.article-copy .source-line{font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+@media (max-width:950px){
+  .nav{gap:14px}.hero{grid-template-columns:1fr;padding-top:45px}.hero-image{height:420px}.lead-grid{grid-template-columns:1fr 1fr}.lead-card{grid-column:1/-1}.section-heading{align-items:start;flex-direction:column}.split-section,.about-section{grid-template-columns:1fr}.emergency-callout{align-items:flex-start;flex-direction:column}.modal-body{padding:30px}
+}
+@media (max-width:650px){
+  .header-inner{padding:12px 18px}.nav{display:none}main{padding:0 18px}.hero{gap:28px;min-height:auto;padding:42px 0 50px}h1{font-size:48px}.hero-stats{grid-template-columns:1fr}.hero-image{height:300px}.section{padding:60px 0}.section-heading h2,.about-section h2,.dark-panel h2{font-size:40px}.lead-grid{grid-template-columns:1fr}.lead-card{grid-column:auto}.lead-card .story-image,.story-image{height:260px}.wide-story{grid-template-columns:1fr}.wide-art{height:120px}.panel{padding:32px 24px}.emergency-callout{padding:32px 24px}.emergency-callout h2{font-size:34px}.modal-hero{height:220px}.modal-body h2{font-size:40px}.mini-stat{flex-direction:column;gap:3px}.mini-stat strong{min-width:0}footer{padding:16px 18px 24px;gap:12px;flex-direction:column}
+}
+
+</style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Dhaka Traffic Watch home">
+        <span class="brand-mark">DT</span>
+        <span>
+          <strong>Dhaka Traffic Watch</strong>
+          <small>Streets, people, time.</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#latest">Latest</a>
+        <a href="#working-life">Working Life</a>
+        <a href="#emergency">Emergency</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DHAKA • BANGLADESH • URBAN LIFE</p>
+        <h1>The traffic doesn't just slow the city.<br><em>It takes time from people.</em></h1>
+        <p class="hero-deck">A visual story about congestion, commuting, work, health and the people who spend their days trying to move through Dhaka.</p>
+        <div class="hero-stats">
+          <div><b>1 hr/day</b><span>average working-hour loss in one 2021 Dhaka commuter study</span></div>
+          <div><b>2+ hrs/day</b><span>travel time reported by most commuters in the same study</span></div>
+          <div><b>50 km</b><span>reported peak tailback on the Dhaka–Chattogram Highway in Aug. 2026</span></div>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Traffic%20Jam%20in%20Dhaka%20City.jpg" alt="Heavy traffic in Bangla Motor, Dhaka" class="hero-image" />
+        <div class="image-note">Bangla Motor, Dhaka • photo: S.M.M.Musabbir Uddin / Wikimedia Commons</div>
+      </div>
+    </section>
+
+    <section id="latest" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE FRONT PAGE</p><h2>Stories from the road</h2></div>
+        <p class="section-intro">Click a story to open the full article. The project separates reported facts from interpretation and includes source links for the major claims.</p>
+      </div>
+
+      <div class="lead-grid">
+        <article class="story-card lead-card" tabindex="0" role="button" data-article="ambulance">
+          <div class="story-image">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Daudkandi%20Bridge%20in%202021.01.jpg" alt="Daudkandi Bridge in Bangladesh" />
+            <span class="badge danger">Emergency</span>
+          </div>
+          <div class="story-content">
+            <p class="story-meta">29 AUGUST 2026 • DHAKA–CHATTOGRAM HIGHWAY</p>
+            <h3>When the ambulance could not get through</h3>
+            <p>A heart patient died after an ambulance carrying her to Dhaka was trapped in severe congestion near Daudkandi for hours.</p>
+            <span class="read-more">Read the reported timeline →</span>
+          </div>
+        </article>
+
+        <article class="story-card" tabindex="0" role="button" data-article="workday">
+          <div class="story-image">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Dhaka%27s%20traffic%20jam%2C%20Mirpur%20Road.jpg" alt="Traffic jam on Mirpur Road in Dhaka" />
+            <span class="badge">Working Life</span>
+          </div>
+          <div class="story-content">
+            <p class="story-meta">DATA • DHAKA COMMUTERS</p>
+            <h3>The workday begins on the road</h3>
+            <p>What a commuter study found about travel time, lost working hours and the hidden cost of congestion.</p>
+            <span class="read-more">Open article →</span>
+          </div>
+        </article>
+
+        <article class="story-card" tabindex="0" role="button" data-article="health">
+          <div class="story-image">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Traffic%20Jam%20Before%20the%20Ramadan%20%282026%29.jpg" alt="Traffic jam at Karwan Bazar, Dhaka" />
+            <span class="badge">Health</span>
+          </div>
+          <div class="story-content">
+            <p class="story-meta">COMMUTING • HEALTH</p>
+            <h3>Stuck in one posture, one noisy street</h3>
+            <p>Long road delays do more than waste time. Research on Dhaka workers links frequent congestion and long commutes with reported musculoskeletal problems.</p>
+            <span class="read-more">Open article →</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="wide-story" tabindex="0" role="button" data-article="city">
+        <div class="wide-art">
+          <div class="grid-lines"></div>
+          <div class="number">04</div>
+        </div>
+        <div>
+          <p class="story-meta">CITY SYSTEMS • PRODUCTIVITY</p>
+          <h3>A city that loses time in tiny pieces</h3>
+          <p>One missed signal. One blocked lane. One passenger pickup in the wrong place. Add them together and an ordinary commute becomes a daily tax on time, fuel and attention.</p>
+          <span class="read-more">Explore the bigger picture →</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="working-life" class="split-section">
+      <div class="panel dark-panel">
+        <p class="eyebrow">WORKING LIFE</p>
+        <h2>What congestion takes from a working person</h2>
+        <p>Research on Dhaka commuters has measured the problem in hours, not just irritation. A 2021 study reported that most surveyed commuters travelled more than two hours per day and, on average, lost about one working hour per day because of traffic congestion.</p>
+        <div class="quote-block"><span>“</span><p>The cost is not only the fare. It is the hour that disappears before the workday even begins.</p></div>
+        <button class="outline-btn" data-article="workday">Read the evidence</button>
+      </div>
+      <div class="panel paper-panel">
+        <div class="mini-stat"><strong>10 days</strong><span>Approximate yearly working-time equivalent lost per person in the study's survey sample, based on about 240.57 hours/year.</span></div>
+        <div class="mini-stat"><strong>$4+/day</strong><span>Estimated benchmarked congestion cost per commuter in that study's calculations.</span></div>
+        <div class="mini-stat"><strong>Everyday impact</strong><span>Long waits can mean later arrival, less time at home, more fatigue and greater exposure to roadside noise and pollution.</span></div>
+      </div>
+    </section>
+
+    <section id="emergency" class="emergency-callout">
+      <div>
+        <p class="eyebrow">EMERGENCY ACCESS</p>
+        <h2>A traffic jam has a different meaning when every minute matters.</h2>
+        <p>The August 2026 Dhaka–Chattogram Highway incident put an everyday transport problem in an emergency context: a patient was being moved for treatment, while the ambulance itself was caught in the same gridlock as everything else.</p>
+      </div>
+      <button class="solid-btn" data-article="ambulance">Open the full report</button>
+    </section>
+
+    <section id="about" class="about-section">
+      <div>
+        <p class="eyebrow">ABOUT THIS PROJECT</p>
+        <h2>Dhaka Traffic Watch</h2>
+        <p>This is a student-style editorial web project. It uses a magazine/news layout to explain how congestion affects ordinary working life, emergency travel and the city itself. It is not affiliated with any newsroom.</p>
+      </div>
+      <div class="sources">
+        <h3>Sources & image credits</h3>
+        <a href="https://www.tbsnews.net/bangladesh/patient-dies-ambulance-after-remaining-stuck-dhaka-ctg-highway-traffic-hours-1527561" target="_blank" rel="noopener">The Business Standard — ambulance incident, 29 Aug 2026</a>
+        <a href="https://bdnews24.com/bangladesh/afc41d10853c" target="_blank" rel="noopener">bdnews24.com — highway gridlock report, 29 Aug 2026</a>
+        <a href="https://ideas.repec.org/a/spr/pubtra/v13y2021i2d10.1007_s12469-021-00270-4.html" target="_blank" rel="noopener">Haider & Papri (2021) — Cost of Traffic Congestion in Dhaka Metropolitan City</a>
+        <a href="https://academic.oup.com/joh/article/63/1/e12289/7249838" target="_blank" rel="noopener">Journal of Occupational Health — road delays, commuting and worker health in Dhaka</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Traffic_Jam_in_Dhaka_City.jpg" target="_blank" rel="noopener">Image — S.M.M.Musabbir Uddin / Wikimedia Commons (CC BY-SA 4.0)</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Dhaka%27s_traffic_jam,_Mirpur_Road.jpg" target="_blank" rel="noopener">Image — Yahya / Wikimedia Commons (CC BY-SA 4.0)</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Traffic_Jam_Before_the_Ramadan_(2026).jpg" target="_blank" rel="noopener">Image — S.M.M.Musabbir Uddin / Wikimedia Commons</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Daudkandi_Bridge_in_2021.01.jpg" target="_blank" rel="noopener">Image — CAPTAIN RAJU / Wikimedia Commons (CC BY-SA 4.0)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Dhaka Traffic Watch</span>
+    <span>Built as a web project • 2026</span>
+  </footer>
+
+  <div class="modal" id="articleModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-card">
+      <button class="close-btn" aria-label="Close article" data-close>×</button>
+      <div class="modal-hero" id="modalHero"></div>
+      <div class="modal-body">
+        <p class="story-meta" id="modalMeta"></p>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-deck" id="modalDeck"></p>
+        <div id="modalContent"></div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+const articles = {
+  ambulance: {
+    meta: "29 AUGUST 2026 • DHAKA–CHATTOGRAM HIGHWAY • REPORTED INCIDENT",
+    title: "When the ambulance could not get through",
+    deck: "A woman being taken to Dhaka for treatment died after the ambulance carrying her was trapped for hours in severe congestion near Daudkandi.",
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Daudkandi%20Bridge%20in%202021.01.jpg",
+    html: `
+      <div class="article-copy">
+        <p>On 29 August 2026, multiple Bangladeshi news organisations reported that a patient named Amirunnesa died inside an ambulance after the vehicle became trapped in a severe traffic jam on the Dhaka–Chattogram Highway.</p>
+        <div class="fact-box"><strong>The reported timeline:</strong> After suffering a heart attack, Amirunnesa and her relatives left Lakshmipur for Dhaka by ambulance at about 8:00pm on 28 August. The ambulance reached the Daudkandi area in Cumilla around 11:00pm and then became stuck in congestion. Relatives told reporters that the vehicle remained almost stationary for around four hours and that she died at about 3:30am on 29 August.</div>
+        <h3>How big was the jam?</h3>
+        <p>Reports described a major tailback on the Dhaka-bound side of the highway. The Business Standard reported a congestion stretch of nearly 50 kilometres between Ashariarchar in Sonargaon and Kutumbpur in Chandina, with road repair work at Ashariarchar cited as the trigger. Other reports described the tailback as roughly 40 kilometres depending on the time and location measured.</p>
+        <h3>Why this story matters</h3>
+        <p>Traffic congestion is usually discussed as a problem of late buses, missed meetings, wasted fuel or tired commuters. An ambulance changes the stakes. Emergency transport depends on reaching medical care quickly, so a route that is merely “slow” for one person can become critically consequential for another.</p>
+        <p>The available reports establish that Amirunnesa had suffered a heart attack and that the ambulance was delayed by the highway gridlock. They do not, by themselves, establish that traffic was the medical cause of death. What they show is that she died before the ambulance could complete the journey to Dhaka after being trapped for hours.</p>
+        <h3>The road beyond one incident</h3>
+        <p>Passengers caught in the same congestion also described prolonged waits in heat, with shortages of food and drinking water. The incident therefore connects two layers of the same problem: ordinary people losing hours to congestion, and emergency patients exposed to the same physical bottlenecks.</p>
+        <p class="source-line"><strong>Sources:</strong> The Business Standard (29 Aug 2026); bdnews24.com (29 Aug 2026); Prothom Alo English (29 Aug 2026). <a href="https://www.tbsnews.net/bangladesh/patient-dies-ambulance-after-remaining-stuck-dhaka-ctg-highway-traffic-hours-1527561" target="_blank" rel="noopener">Open the TBS report →</a></p>
+      </div>`
+  },
+  workday: {
+    meta: "DATA • DHAKA COMMUTERS • 2021 STUDY",
+    title: "The workday begins on the road",
+    deck: "A Dhaka commuter study measured congestion in lost hours, travel time and money — revealing how a traffic problem becomes a work-life problem.",
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dhaka%27s%20traffic%20jam%2C%20Mirpur%20Road.jpg",
+    html: `
+      <div class="article-copy">
+        <p>A 2021 study by Mohammed Ziaul Haider and Rabeya Sultana Papri examined the cost of traffic congestion in Dhaka Metropolitan City using field-level survey data.</p>
+        <div class="fact-box"><strong>Key finding:</strong> the study reports that most surveyed commuters travelled more than two hours per day and lost about one working hour per day on average because of congestion. Its calculations put the traffic-congestion cost above US$4 per day per commuter in the study's benchmarked estimates.</div>
+        <h3>One hour sounds small — until it repeats</h3>
+        <p>The study estimated about 240.57 hours of lost working time per year per person in its surveyed sample — roughly ten 24-hour days. The number is an analytical estimate from the study, not a universal figure for every worker in Dhaka today.</p>
+        <h3>What workers experience</h3>
+        <p>A commuter who expects to leave home at 7:30am may start planning around uncertainty instead of distance. A twenty-minute trip without congestion can become an hour-long trip when several small delays stack together. The result can be late arrival, less time at home, more fatigue and more hours spent sitting or standing on the road.</p>
+        <p>The study also found differences by travel mode, with auto-rickshaw users showing the highest average working-hour loss among the surveyed groups. These results describe the researchers' sample and period rather than every commuter in the city.</p>
+        <p class="source-line"><strong>Source:</strong> Haider, M. Z. & Papri, R. S. (2021), <em>Cost of traffic congestion in Dhaka Metropolitan City</em>, Public Transport 13(2), 287–299. <a href="https://ideas.repec.org/a/spr/pubtra/v13y2021i2d10.1007_s12469-021-00270-4.html" target="_blank" rel="noopener">View source →</a></p>
+      </div>`
+  },
+  health: {
+    meta: "COMMUTING • HEALTH • DHAKA WORKERS",
+    title: "Stuck in one posture, one noisy street",
+    deck: "Traffic delay is not only a time problem. Research in Dhaka has examined how long commutes and repeated road congestion relate to workers' physical health.",
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Traffic%20Jam%20Before%20the%20Ramadan%20%282026%29.jpg",
+    html: `
+      <div class="article-copy">
+        <p>A study published in the <em>Journal of Occupational Health</em> examined road traffic delays and musculoskeletal health among sedentary workers in Dhaka.</p>
+        <div class="fact-box"><strong>Survey detail:</strong> among 627 employees included in the study, 29.8% reported a long commute to work (more than one hour), 54.9% said they had experienced frequent traffic congestion while commuting, and the paper reported strong associations between these commuting factors and reported musculoskeletal problems.</div>
+        <h3>The commute keeps the body waiting</h3>
+        <p>Road traffic delays can leave commuters in a fixed posture for extended periods. The paper discusses how long periods in vehicles, combined with noise and roadside air pollution, can add to the burden of a commute that is already stressful.</p>
+        <p>These findings come from a specific cross-sectional study population. They show an association in the surveyed group, not proof that traffic alone causes a particular individual's health condition.</p>
+        <h3>For a working person, the road is part of the working environment</h3>
+        <p>When travel time is long, “work-life balance” begins before the office door. The hours spent commuting influence when people wake up, when they get home, how much time they have for family and rest, and how much physical energy remains after the trip.</p>
+        <p class="source-line"><strong>Source:</strong> <em>Road traffic delays in commuting workplace and musculoskeletal health among sedentary workers: a cross-sectional study in Dhaka city</em>, Journal of Occupational Health. <a href="https://academic.oup.com/joh/article/63/1/e12289/7249838" target="_blank" rel="noopener">View paper →</a></p>
+      </div>`
+  },
+  city: {
+    meta: "CITY SYSTEMS • PRODUCTIVITY • EVERYDAY CONGESTION",
+    title: "A city that loses time in tiny pieces",
+    deck: "Dhaka's congestion is rarely one single blockage. It is a chain of small interruptions that becomes a city-scale productivity problem.",
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Traffic%20Jam%20in%20Dhaka%20City.jpg",
+    html: `
+      <div class="article-copy">
+        <p>Traffic in Dhaka often looks dramatic in a photograph — buses, cars, rickshaws and pedestrians packed into the same visual frame. But the impact is easier to understand as a series of repeated delays.</p>
+        <h3>Small delays add up</h3>
+        <p>A blocked intersection can delay a bus. The bus then arrives late to the next stop. Passengers board and alight under pressure. A lane narrows. A driver brakes. The queue grows. None of these events alone explains a lost hour; together they can.</p>
+        <h3>Why the economic story matters</h3>
+        <p>Researchers have estimated congestion costs through travel time, excess fuel use and other effects. A separate Dhaka study has reported millions of business hours lost each day, illustrating why congestion is also a productivity issue.</p>
+        <p>The exact cost changes by study, year, method and population. The recurring theme is more stable: when people and goods spend longer on roads, time that could have been used for work, rest or consumption is converted into waiting.</p>
+        <div class="fact-box"><strong>Think of congestion as a time budget:</strong> every unnecessary minute spent travelling is a minute that has to come from somewhere else in the day.</div>
+        <p class="source-line"><strong>Background source:</strong> Siddique & Choudhury, <em>Modelling the Behavioural Response to Congestion Pricing in Dhaka, Bangladesh</em>, Transportation in Developing Economies. <a href="https://link.springer.com/article/10.1007/s40890-017-0052-y" target="_blank" rel="noopener">View study →</a></p>
+      </div>`
+  }
+};
+
+const modal = document.getElementById('articleModal');
+const modalHero = document.getElementById('modalHero');
+const modalMeta = document.getElementById('modalMeta');
+const modalTitle = document.getElementById('modalTitle');
+const modalDeck = document.getElementById('modalDeck');
+const modalContent = document.getElementById('modalContent');
+
+function openArticle(key){
+  const article = articles[key];
+  if(!article) return;
+  modalHero.style.backgroundImage = `url("${article.image}")`;
+  modalMeta.textContent = article.meta;
+  modalTitle.textContent = article.title;
+  modalDeck.textContent = article.deck;
+  modalContent.innerHTML = article.html;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  document.querySelector('.close-btn').focus();
+}
+function closeArticle(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+
+document.querySelectorAll('[data-article]').forEach(el=>{
+  el.addEventListener('click',()=>openArticle(el.dataset.article));
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openArticle(el.dataset.article); }
+  });
+});
+document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeArticle));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modal.classList.contains('open')) closeArticle(); });
+
+</script>
+</body>
+</html>
